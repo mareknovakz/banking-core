@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="IsoAuthService"
+   targetNamespace="http://example.com"
+   xmlns="http://xmlsoap.org"
+   xmlns:soap="http://xmlsoap.orgsoap/"
+   xmlns:tns="http://example.com"
+   xmlns:xsd="http://w3.org">
+
+   <types>
+      <xsd:schema targetNamespace="http://example.com">
+         <!-- Echo Request Structure -->
+         <xsd:element name="PingRequest">
+            <xsd:complexType>
+               <xsd:sequence>
+                  <xsd:element name="stan" type="xsd:string"/> <!-- Field 11 -->
+               </xsd:sequence>
+            </xsd:complexType>
+         </xsd:element>
+         <!-- Echo Response Structure -->
+         <xsd:element name="PingResponse">
+            <xsd:complexType>
+               <xsd:sequence>
+                  <xsd:element name="mti" type="xsd:string"/>           <!-- 0810 -->
+                  <xsd:element name="bitmap" type="xsd:string"/>        <!-- Fields present -->
+                  <xsd:element name="stan" type="xsd:string"/>          <!-- Field 11 -->
+                  <xsd:element name="responseCode" type="xsd:string"/>  <!-- Field 39 -->
+                  <xsd:element name="networkCode" type="xsd:string"/>   <!-- Field 70 -->
+                  <xsd:element name="rawIsoMessage" type="xsd:string"/> <!-- Packaged raw message -->
+               </xsd:sequence>
+            </xsd:complexType>
+         </xsd:element>
+      </xsd:schema>
+   </types>
+
+   <message name="PingRequestMessage"><part name="parameters" element="tns:PingRequest"/></message>
+   <message name="PingResponseMessage"><part name="parameters" element="tns:PingResponse"/></message>
+
+   <portType name="IsoAuthPortType">
+      <operation name="authorizationPing">
+         <input message="tns:PingRequestMessage"/>
+         <output message="tns:PingResponseMessage"/>
+      </operation>
+   </portType>
+
+   <binding name="IsoAuthBinding" type="tns:IsoAuthPortType">
+      <soap:binding style="document" transport="http://xmlsoap.org"/>
+      <operation name="authorizationPing">
+         <soap:operation soapAction="authorizationPing"/>
+         <input><soap:body use="literal"/></input>
+         <output><soap:body use="literal"/></output>
+      </operation>
+   </binding>
+
+   <service name="IsoAuthService">
+      <port name="IsoAuthPort" binding="tns:IsoAuthBinding">
+         <soap:address location="http://localhost:8000/authorization/ping"/>
+      </port>
+   </service>
+</definitions>
+
